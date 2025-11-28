@@ -11,6 +11,6 @@ venv/
 # Streamlit
 .streamlit/
 
-# Sistema
+# Sistema   
 .DS_Store
 Thumbs.db

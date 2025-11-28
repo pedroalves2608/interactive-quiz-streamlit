@@ -1,53 +1,56 @@
 import streamlit as st
-st.title(' Quiz Interativo de Conhecimentos Gerais')
-st.write(' Teste seus conhecimentos')
-# Lista de perguntas
-perguntas = [
+
+st.title('Interactive General Knowledge Quiz')
+st.write('Test your knowledge!')
+
+# List of questions
+questions = [
     {
-        "pergunta": "Qual é a capital da França?",
-        "opcoes": ["Londres", "Berlim", "Paris", "Roma"],
-        "resposta": "Paris"
+        "question": "What is the capital of France?",
+        "options": ["London", "Berlin", "Paris", "Rome"],
+        "answer": "Paris"
     },
     {
-        "pergunta": "Quem escreveu 'Hamlet'?",
-        "opcoes": ["Charles Dickens", "William Shakespeare", "Mark Twain", "Leo Tolstoy"],
-        "resposta": "William Shakespeare"
+        "question": "Who wrote 'Hamlet'?",
+        "options": ["Charles Dickens", "William Shakespeare", "Mark Twain", "Leo Tolstoy"],
+        "answer": "William Shakespeare"
     },
     {
-        "pergunta": "Qual é o elemento químico representado pelo símbolo 'O'?",
-        "opcoes": ["Ouro", "Oxigênio", "Prata", "Ferro"],
-        "resposta": "Oxigênio"
+        "question": "Which chemical element is represented by the symbol 'O'?",
+        "options": ["Gold", "Oxygen", "Silver", "Iron"],
+        "answer": "Oxygen"
     },
-    # Adicione mais perguntas conforme desejar
 ]
 
+# Initialize session_state
+if 'answers' not in st.session_state:
+    st.session_state['answers'] = {}
 
-
-#Iniciar session_state para armazenar a resposta 
-if 'resposta_usuario' not in st.session_state:
-    st.session_state['resposta_usuario'] = "" 
-
-#Exibir primeira pergunta 
-
-st.write('###Pergunta 1')
-st.write(perguntas[0]['pergunta'])
-
-for i in range(4):
-    st.write(f'{i+1}. {perguntas[0]["opcoes"][i]}')
-
-st.write(perguntas[0]['resposta'])
-
-#st.write (pergunta[0]['resposta'])
-
-#capturar a resposta na caixa de texto 
-st.session_state['resposta_usuario'] = st.text_input("Digite a resposta:")
-
-st.write(st.session_state)
-
-#Verificar resposta ao pressionar enter 
-if st.session_state['resposta_usuario']:
-    if st.session_state['resposta_usuario'].strip().lower() == perguntas[0]['resposta'].lower():
-        st.write("Resposta Correta!")
-    else:
-        st.write("Resposta Incorreta")
+# Display questions inside expanders
+for idx, item in enumerate(questions):
+    with st.expander(f"Question {idx + 1}"):
+        st.write(item["question"])
         
+        user_answer = st.radio(
+            "Choose an option:",
+            item["options"],
+            key=f"question_{idx}"
+        )
+
+        # Save in session_state
+        st.session_state['answers'][f"question_{idx}"] = user_answer
+
+# Button to check results
+if st.button("Check answers"):
+    correct = 0
+
+    for idx, item in enumerate(questions):
+        correct_answer = item["answer"]
+        user_answer = st.session_state['answers'].get(f"question_{idx}")
+
+        if user_answer == correct_answer:
+            correct += 1
+
+    st.success(f"You got {correct} out of {len(questions)} questions right!")
+
+#ORGANIZAR E COLOCAR MAI ACESSórios 

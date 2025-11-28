@@ -1,92 +1,96 @@
-<<<<<<< HEAD
-# interactive-quiz-streamlit
-Interactive general knowledge quiz developed with Streamlit.
-=======
-Quiz Interativo de Conhecimentos Gerais
-Um aplicativo web interativo desenvolvido em Streamlit para testar seus conhecimentos gerais através de um quiz dinâmico.
+Interactive General Knowledge Quiz
 
-📋 Sobre o Projeto
-Este projeto é um quiz interativo que apresenta perguntas de múltipla escolha sobre diversos temas de conhecimentos gerais, incluindo geografia, literatura e ciências.
+An interactive web application built with Streamlit to test your general knowledge through a dynamic quiz.
 
-🚀 Funcionalidades
-Interface interativa construída com Streamlit
+📋 About the Project
+This project is an interactive quiz featuring multiple-choice questions covering various general knowledge topics, including geography, literature, and science.
 
-Perguntas de múltipla escolha sobre conhecimentos gerais
+🚀 Features
 
-Sistema de verificação de respostas em tempo real
+Interactive interface built with Streamlit
 
-Feedback imediato sobre o desempenho do usuário
+Multiple-choice general knowledge questions
 
-Armazenamento de estado para manter as respostas do usuário
+Real-time answer checking
 
-🛠️ Tecnologias Utilizadas
-Python - Linguagem de programação principal
+Immediate feedback on user performance
 
-Streamlit - Framework para criação de aplicações web
+State management to store user answers
 
-Session State - Para gerenciamento de estado da aplicação
+🛠️ Technologies Used
 
-📦 Estrutura do Projeto
-O quiz é composto por:
+Python – Main programming language
 
-Lista de perguntas com opções de resposta
+Streamlit – Framework for building web applications
 
-Sistema de captura de respostas do usuário
+Session State – Used for managing application state
 
-Mecanismo de verificação de respostas corretas
+📦 Project Structure
+The quiz is composed of:
 
-Interface intuitiva e responsiva
+A list of questions with answer options
 
-🎯 Como Usar
-Execute o aplicativo Streamlit
+A system to capture user responses
 
-Leia cada pergunta cuidadosamente
+A mechanism to verify correct answers
 
-Digite sua resposta no campo de texto
+An intuitive and responsive UI
 
-Pressione Enter para verificar sua resposta
+🎯 How to Use
 
-Receba feedback imediato sobre se acertou ou errou
+Run the Streamlit application
 
-🔧 Instalação e Execução
-bash
-# Clone o repositório
-git clone <url-do-repositorio>
+Read each question carefully
 
-# Instale as dependências
+Select your answer
+
+Press the button to verify
+
+Receive immediate feedback on whether you got it right or wrong
+
+🔧 Installation and Execution
+
+# Clone the repository
+git clone <repository-url>
+
+# Install dependencies
 pip install streamlit
 
-# Execute o aplicativo
+# Run the application
 streamlit run app.py
-📝 Estrutura das Perguntas
-Cada pergunta segue o formato:
 
-python
+
+📝 Question Structure
+Each question follows this format:
+
 {
-    "pergunta": "Texto da pergunta",
-    "opcoes": ["Opção A", "Opção B", "Opção C", "Opção D"],
-    "resposta": "Resposta correta"
+    "question": "Text of the question",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "answer": "Correct answer"
 }
-🎮 Exemplo de Uso
-O quiz atual apresenta perguntas como:
 
-"Qual é a capital da França?"
 
-"Quem escreveu 'Hamlet'?"
+🎮 Example Questions
+The current quiz includes questions such as:
 
-"Qual é o elemento químico representado pelo símbolo 'O'?"
+“What is the capital of France?”
 
-🔮 Próximas Melhorias
-Adicionar mais categorias de perguntas
+“Who wrote ‘Hamlet’?”
 
-Implementar sistema de pontuação
+“Which chemical element is represented by the symbol ‘O’?”
 
-Adicionar temporizador para cada pergunta
+🔮 Future Improvements
 
-Criar diferentes níveis de dificuldade
+Add more question categories
 
-Adicionar ranking de jogadores
+Implement a scoring system
 
-👨‍💻 Desenvolvimento
-Este projeto está em desenvolvimento ativo e aceita contribuições para expandir o banco de perguntas e melhorar a experiência do usuário.
->>>>>>> 317c81b (Primeiro commit)
+Add a timer for each question
+
+Create different difficulty levels
+
+Implement a player ranking system
+
+👨‍💻 Development
+This project is under active development and welcomes contributions to expand the question bank and improve the user experience.
+
